@@ -1,0 +1,248 @@
+{
+  "schema": "intenteco.species-production-receipt/v1",
+  "work_packet": "ECO-WP-02B",
+  "revision": "r12",
+  "taxon": "eucalyptus-dalrympleana",
+  "producer_cli": "C:\\Users\\Hp\\AppData\\Local\\Programs\\Webizen AI Synth\\synth.exe",
+  "quality_profile": "production16",
+  "note": "Produced, strict-reopened, and natively previewed via release synth.exe produce / produce --reopen / preview (mcp_synth stdio pipe blocked behind hung debug synth-mcp PID 18980).",
+  "source": {
+    "path": "C:\\github\\eco-intent\\eucalyptus-dalrympleana\\source\\eucalyptus-dalrympleana.vibe",
+    "bytes": 394971,
+    "sha256": "e95c99721c95312af43cd00037cc51c1f8bbc6433b6bec7bc211cb48cff96add"
+  },
+  "actuation": {
+    "path": "C:\\github\\eco-intent\\eucalyptus-dalrympleana\\source\\actuation.vibe",
+    "bytes": 13578,
+    "sha256": "bdbafc6531e90589498fdb475f525b58dd0438bb631cd8d4d13603146d808b5d"
+  },
+  "inputs": [
+    {
+      "key": "taxon.q42",
+      "kind": "q42",
+      "path": "C:\\github\\eco-intent\\eucalyptus-dalrympleana\\dist\\taxon.q42",
+      "bytes": 34551,
+      "sha256": "e18f944b511a6c8a63170427fc64e5896a89d0d4f134e237beaab1c26d20eb25"
+    },
+    {
+      "key": "index.q42",
+      "kind": "q42",
+      "path": "C:\\github\\eco-intent\\eucalyptus-dalrympleana\\dist\\index.q42",
+      "bytes": 8514,
+      "sha256": "2ea1bc2ec010bb60253f66349d02b96b7f9b91b89a2c15c75756c7de325e4b4b"
+    }
+  ],
+  "hmc": {
+    "path": "C:\\github\\eco-intent\\eucalyptus-dalrympleana\\dist\\eucalyptus-dalrympleana.hmc",
+    "bytes": 38003744,
+    "sha256": "04edd15efd6e7266ef68098e0256725bc0dbd7fd828b32cc9e3dd50bcd5e92ee"
+  },
+  "strict_reopen_hmc_sha256": "04edd15efd6e7266ef68098e0256725bc0dbd7fd828b32cc9e3dd50bcd5e92ee",
+  "strict_replay_verified": true,
+  "resources": [
+    {
+      "key": "bark-albedo.png",
+      "bytes": 48103,
+      "sha256": "a20ffc8cf68ae8e7df34ff3b4ef098fe5d37b1a24089da8af4c9ad5f1307b1f8"
+    },
+    {
+      "key": "bark-normal.png",
+      "bytes": 31028,
+      "sha256": "6f0ab6490422bbcab8b8f2777f27beef7ab6e51114589a1e896593262fd376f2"
+    },
+    {
+      "key": "bark-orm.png",
+      "bytes": 14219,
+      "sha256": "65ea991a95bc20acb4196dfa93e27405071a6894d035415d41ffa954b940129b"
+    },
+    {
+      "key": "blueprint.svg",
+      "bytes": 89827,
+      "sha256": "999d1bf8a8d64340e9f8b8cf0a38e18b7c8ef81d94db423839dd50fa89a5557e"
+    },
+    {
+      "key": "eucalyptus-dalrympleana-field.emf",
+      "bytes": 791552,
+      "sha256": "df2a76eb6341237035f06750ea80494dee84063e7503001df3a5407e445e9e33"
+    },
+    {
+      "key": "eucalyptus-dalrympleana-pbr.10d",
+      "bytes": 31941744,
+      "sha256": "f7b8706a46945f1051db9839624412dd13779d482fcbd1b25c25b4397eee5695"
+    },
+    {
+      "key": "eucalyptus-dalrympleana-substrate.m64",
+      "bytes": 16512,
+      "sha256": "0b3021cf7c0559cac7c801c4636fb3432e94397f47e0ad2e9ef100a0b9f91d22"
+    },
+    {
+      "key": "eucalyptus-dalrympleana.10d",
+      "bytes": 4520768,
+      "sha256": "14b186043659a9ee2b59dc4f7bb36846679f754c1f96b7df51cc78013ad5d21c"
+    },
+    {
+      "key": "spectral-slice.png",
+      "bytes": 2504,
+      "sha256": "d6eee972ffa3f1893b9c82639c901125b79827a46dffecb45d5e80f1bd1ab01e"
+    },
+    {
+      "key": "turnaround.png",
+      "bytes": 100683,
+      "sha256": "44b061285a93f0f94a4d42e0242032494ecfaa274632b9a9e9b930db4029480b"
+    }
+  ],
+  "native_review": {
+    "projection": {
+      "bounds_max": [
+        8.884699821472168,
+        22.179960250854492,
+        8.466099739074707
+      ],
+      "bounds_min": [
+        -7.996429920196533,
+        -4.4045000076293945,
+        -7.249527931213379
+      ],
+      "camera_aspect": 1.0,
+      "camera_distance": 49.66322708129883,
+      "camera_fit_margin": 1.0800000429153442,
+      "camera_target": [
+        0.4441349506378174,
+        8.88772964477539,
+        0.6082859039306641
+      ],
+      "colors": "canonical-SurfaceReading",
+      "lighting": {
+        "ambient_intensity": 0.44999998807907104,
+        "clear_color": [
+          0.3400000035762787,
+          0.3400000035762787,
+          0.3400000035762787,
+          1.0
+        ],
+        "direct_intensity": 1.7999999523162842,
+        "environment_additive_fallback_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sun_direction": [
+          0.40824830532073975,
+          0.8164966106414795,
+          0.40824830532073975
+        ]
+      },
+      "materials": "canonical-MAT1",
+      "normals": "authored",
+      "requested_camera_distance": 49.66322708129883,
+      "screen_space_ao_available": true,
+      "screen_space_ao_radius_m": 0.05000000074505806,
+      "screen_space_ao_samples": 12,
+      "screen_space_ao_strength": 0.75,
+      "shadows_available": true,
+      "tangents": "absent-renderer-derived",
+      "texture_coordinates": "absent",
+      "triangle_count": 224940,
+      "vertex_count": 120082,
+      "vertical_tan_half_fov": 0.4142135679721832
+    },
+    "renderer": "QualiaDB webizen-render::VolumetricRenderer / PortalGpu native offscreen path",
+    "schema": "synth.native-10d-preview/v1",
+    "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
+    "source": {
+      "bytes": 4520768,
+      "path": "\\\\?\\C:\\github\\synth\\production\\intenteco-edal-02b-r12\\eucalyptus-dalrympleana.10d",
+      "sha256": "14b186043659a9ee2b59dc4f7bb36846679f754c1f96b7df51cc78013ad5d21c"
+    },
+    "textures": {
+      "status": "no HMC supplied; renderer fallback textures may be used"
+    },
+    "views": [
+      {
+        "bytes": 532420,
+        "camera_distance_applied": 49.66322708129883,
+        "camera_distance_requested": 49.66322708129883,
+        "camera_pitch": 0.2800000011920929,
+        "camera_target": [
+          0.4441349506378174,
+          8.88772964477539,
+          0.6082859039306641
+        ],
+        "camera_yaw": 0.7200000286102295,
+        "file": "three-quarter-view-assumed.png",
+        "height": 2048,
+        "sha256": "2a24b7b19b8cdd076dac5acb1f8aff16bfac273723b391b3e2014794ce9783ba",
+        "width": 2048
+      },
+      {
+        "bytes": 502072,
+        "camera_distance_applied": 49.66322708129883,
+        "camera_distance_requested": 49.66322708129883,
+        "camera_pitch": 0.11999999731779099,
+        "camera_target": [
+          0.4441349506378174,
+          8.88772964477539,
+          0.6082859039306641
+        ],
+        "camera_yaw": 1.5707963705062866,
+        "file": "side-view-assumed.png",
+        "height": 2048,
+        "sha256": "81cac52b112e1a91b00e286167ca233a2f1137bc779a2e964654d1559ee0a059",
+        "width": 2048
+      },
+      {
+        "bytes": 584290,
+        "camera_distance_applied": 49.66322708129883,
+        "camera_distance_requested": 49.66322708129883,
+        "camera_pitch": 0.11999999731779099,
+        "camera_target": [
+          0.4441349506378174,
+          8.88772964477539,
+          0.6082859039306641
+        ],
+        "camera_yaw": 0.0,
+        "file": "front-view-assumed.png",
+        "height": 2048,
+        "sha256": "db99f91c3bce969d9c19924be269ffc33b85b7c484893b0490d6fb7be998bec7",
+        "width": 2048
+      }
+    ]
+  },
+  "anatomy_summary": {
+    "semantic_parts_count": 287,
+    "trunk_tissue_layers": [
+      "heartwood_core",
+      "sapwood_annulus",
+      "vascular_cambium",
+      "basal_rough_stocking",
+      "stocking_tongues",
+      "upper_white_bole",
+      "salmon_cream_bark_patches",
+      "bark_ribbons"
+    ],
+    "canopy_branch_graph": {
+      "orders": 5,
+      "order_1_scaffolds": 8,
+      "order_2_secondary_branches": 32,
+      "order_3_tertiary_branches": 32,
+      "order_4_quaternary_branchlets": 48,
+      "sub_crown_clusters": 96,
+      "falcate_leaves": 2512,
+      "three_bud_umbels": 72,
+      "white_staminal_blooms": 48,
+      "ovoid_gumnut_capsules": 36
+    },
+    "subterranean_root_graph": {
+      "orders": 5,
+      "order_0_lignotuber_collar": 1,
+      "order_1_deep_taproot": 1,
+      "order_1_primary_lateral_roots": 7,
+      "order_2_secondary_lateral_and_sinker_roots": 21,
+      "order_3_tertiary_feeder_roots": 28,
+      "order_4_fine_rootlet_mats": 32,
+      "mycelial_hyphal_network_splines": 12,
+      "ectomycorrhizal_mantle_clusters": 96
+    }
+  },
+  "visual_acceptance": "inspected"
+}

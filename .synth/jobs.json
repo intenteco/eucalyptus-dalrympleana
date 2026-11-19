@@ -1,0 +1,41 @@
+{
+  "schema": "synth.jobs/v1",
+  "items": [
+    {
+      "id": "edal-taxon-ttl",
+      "kind": "compile",
+      "title": "Eucalyptus dalrympleana subsp. dalrympleana taxon Turtle -> .q42",
+      "source_path": "eco-intent/eucalyptus-dalrympleana/ontology/taxon.ttl",
+      "out_q42": "intenteco-edal-02a-taxon.q42",
+      "ingest_to_graph": false,
+      "interval_secs": 0,
+      "enabled": false,
+      "created_at": 1794972720,
+      "updated_at": 1794972846,
+      "next_run_at": 0,
+      "last_run_at": 1794972846,
+      "last_status": "ok",
+      "last_sha256": "e18f944b511a6c8a63170427fc64e5896a89d0d4f134e237beaab1c26d20eb25",
+      "last_q42": "dist/taxon.q42",
+      "run_count": 1
+    },
+    {
+      "id": "edal-index-ttl",
+      "kind": "compile",
+      "title": "Eucalyptus dalrympleana subsp. dalrympleana index Turtle -> .q42",
+      "source_path": "eco-intent/eucalyptus-dalrympleana/ontology/index.ttl",
+      "out_q42": "intenteco-edal-02a-index.q42",
+      "ingest_to_graph": false,
+      "interval_secs": 0,
+      "enabled": false,
+      "created_at": 1794972720,
+      "updated_at": 1794972847,
+      "next_run_at": 0,
+      "last_run_at": 1794972847,
+      "last_status": "ok",
+      "last_sha256": "2ea1bc2ec010bb60253f66349d02b96b7f9b91b89a2c15c75756c7de325e4b4b",
+      "last_q42": "dist/index.q42",
+      "run_count": 1
+    }
+  ]
+}
