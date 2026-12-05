@@ -1,12 +1,10 @@
 {
   "schema": "synth.project/v1",
   "name": "eucalyptus-dalrympleana",
-  "brief": "Eucalyptus dalrympleana Maiden subsp. dalrympleana (Mountain White Gum) — South-Eastern Australian montane & subalpine sclerophyll flora ontology, allometric/biophysical traits, biocultural Country provenance, and multi-regime Hypermedia (.hmc) production repository (Work-Packet ECO-WP-02A/B).",
-  "sources": [
-    "ontology",
-    "source",
-    "dossier"
-  ],
-  "working": "previews",
-  "delivered": "dist"
+  "domain": "biosphere",
+  "fiction": false,
+  "quality_profile": "production16",
+  "entry_source": "source/eucalyptus-dalrympleana.vibe",
+  "actuation_source": "source/actuation.vibe",
+  "manifest": "manifest.q42.yaml"
 }

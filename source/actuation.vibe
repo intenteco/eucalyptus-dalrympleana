@@ -1,364 +1,46 @@
-import "vibe:0.3/nquin" as nquin;
 import "vibe:0.1/math" as math;
 requires [capability("capability.invoke")];
 
-// Eucalyptus dalrympleana Maiden subsp. dalrympleana (Mountain White Gum)
-// Runtime Ontogeny, Wind Harmonics & Post-Fire Epicormic Actuation Script
-// Work-Packet: ECO-WP-02B | Reference: ontology/taxon.ttl (InstanceState64, PO:* organs)
-
-let actuation_parity = nquin.wire.compute_wire_parity([69, 100, 97, 108, 65]);
-
-pure fn clamp01(x: f64) -> f64 {
-    if x < 0.0 { return 0.0; }
-    if x > 1.0 { return 1.0; }
+// Eucalyptus dalrympleana Maiden (Mountain Gum) — Sloped-Terrain Root IK, Wind Sway, Arboreal Perch & Harvest
+pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
+    if x < lo { return lo; }
+    if x > hi { return hi; }
     return x;
 }
 
-pure fn lerp(a: f64, b: f64, t: f64) -> f64 {
-    return a + (b - a) * clamp01(t);
-}
-
-// Ontogenetic regime classification from InstanceState64.ontogenetic_age_norm [0.00..1.00]
-pure fn classify_ontogenetic_stage(age_norm: f64) -> string {
-    let a = clamp01(age_norm);
-    if a < 0.15 { return "sapling"; }
-    if a < 0.45 { return "pole"; }
-    if a < 0.80 { return "mature"; }
-    return "veteran";
-}
-
-// Allometric curve evaluator for height (m), DBH (m), crown radius (m),
-// basal stocking, ribbon decortication, hollow formation, and juvenile/adult foliage weights.
-pure fn evaluate_ontogeny(age_norm: f64, height_scale: f64, site_vigor: f64, drought_leaf_drop: f64) {
-    let a = clamp01(age_norm);
-    let h_scale = 0.65 + 0.70 * clamp01((height_scale - 0.65) / 0.70);
-    let vigor = 0.25 + 0.75 * clamp01(site_vigor);
-    let d_drop = clamp01(drought_leaf_drop);
-    let stage = classify_ontogenetic_stage(a);
-
-    let height_m = if a < 0.15 {
-        lerp(0.8, 4.5, a / 0.15)
-    } else if a < 0.45 {
-        lerp(4.5, 22.0, (a - 0.15) / 0.30)
-    } else if a < 0.80 {
-        lerp(25.0, 45.0, (a - 0.45) / 0.35)
-    } else {
-        lerp(38.0, 50.0, (a - 0.80) / 0.20)
-    };
-
-    let dbh_m = if a < 0.15 {
-        lerp(0.02, 0.09, a / 0.15)
-    } else if a < 0.45 {
-        lerp(0.09, 0.52, (a - 0.15) / 0.30)
-    } else if a < 0.80 {
-        lerp(0.80, 1.80, (a - 0.45) / 0.35)
-    } else {
-        lerp(1.45, 2.20, (a - 0.80) / 0.20)
-    };
-
-    let crown_radius_m = if a < 0.15 {
-        lerp(0.35, 1.4, a / 0.15)
-    } else if a < 0.45 {
-        lerp(1.4, 4.5, (a - 0.15) / 0.30)
-    } else if a < 0.80 {
-        lerp(5.2, 8.2, (a - 0.45) / 0.35)
-    } else {
-        lerp(7.8, 9.2, (a - 0.80) / 0.20)
-    };
-
-    let lignotuber_swell = if a < 0.15 {
-        lerp(0.45, 0.85, a / 0.15)
-    } else if a < 0.45 {
-        lerp(0.85, 1.0, (a - 0.15) / 0.30)
-    } else if a < 0.80 {
-        1.0
-    } else {
-        1.18
-    };
-
-    let basal_stocking_height_m = if a < 0.15 {
-        0.0
-    } else if a < 0.45 {
-        lerp(0.2, 2.0, (a - 0.15) / 0.30)
-    } else if a < 0.80 {
-        lerp(2.0, 3.4, (a - 0.45) / 0.35)
-    } else {
-        lerp(3.4, 4.2, (a - 0.80) / 0.20)
-    };
-
-    let ribbon_shed_factor = if a < 0.15 {
-        0.0
-    } else if a < 0.45 {
-        lerp(0.10, 0.55, (a - 0.15) / 0.30)
-    } else if a < 0.80 {
-        lerp(0.65, 0.95, (a - 0.45) / 0.35)
-    } else {
-        1.0
-    };
-
-    let hollow_bearing_factor = if a < 0.45 {
-        0.0
-    } else if a < 0.80 {
-        lerp(0.05, 0.35, (a - 0.45) / 0.35)
-    } else {
-        lerp(0.55, 1.0, (a - 0.80) / 0.20)
-    };
-
-    let juvenile_foliage_weight = if a < 0.15 {
-        1.0
-    } else if a < 0.45 {
-        lerp(0.85, 0.12, (a - 0.15) / 0.30)
-    } else if a < 0.80 {
-        0.05
-    } else {
-        lerp(0.12, 0.28, (a - 0.80) / 0.20)
-    };
-
-    let adult_foliage_weight = if a < 0.15 {
-        0.0
-    } else if a < 0.45 {
-        lerp(0.15, 0.90, (a - 0.15) / 0.30)
-    } else if a < 0.80 {
-        lerp(0.95, 1.0, (a - 0.45) / 0.35) * (1.0 - 0.45 * d_drop)
-    } else {
-        lerp(0.92, 0.78, (a - 0.80) / 0.20) * (1.0 - 0.45 * d_drop)
-    };
-
-    let reproductive_umbel_weight = if a < 0.15 {
-        0.0
-    } else if a < 0.45 {
-        lerp(0.0, 0.35, (a - 0.15) / 0.30)
-    } else if a < 0.80 {
-        lerp(0.65, 1.0, (a - 0.45) / 0.35)
-    } else {
-        lerp(0.95, 0.72, (a - 0.80) / 0.20)
-    };
-
+pure fn on_spawn(terrain_y_collar: f64, terrain_slope_x: f64, bedrock_depth_m: f64) {
+    let max_d = clamp(bedrock_depth_m - 0.12, 0.35, 6.24);
+    let east_ground = terrain_y_collar + terrain_slope_x * 5.04;
+    let west_ground = terrain_y_collar - terrain_slope_x * 5.04;
     return {
-        stage: stage,
-        age_norm: a,
-        height_m: height_m * h_scale,
-        dbh_m: dbh_m * (0.82 + 0.18 * vigor),
-        crown_radius_m: crown_radius_m * vigor,
-        lignotuber_swell: lignotuber_swell,
-        basal_stocking_height_m: basal_stocking_height_m,
-        ribbon_shed_factor: ribbon_shed_factor,
-        hollow_bearing: a >= 0.80,
-        hollow_bearing_factor: hollow_bearing_factor,
-        juvenile_foliage_weight: juvenile_foliage_weight,
-        adult_foliage_weight: adult_foliage_weight,
-        reproductive_umbel_weight: reproductive_umbel_weight,
-        pipe_model_exponent: 2.49
+        joint_root_collar_y: terrain_y_collar,
+        joint_taproot_mid_y: terrain_y_collar - max_d * 0.48,
+        joint_taproot_tip_y: terrain_y_collar - max_d,
+        joint_lateral_root_e_y: east_ground - clamp(1.664, 0.12, max_d * 0.65),
+        joint_lateral_root_w_y: west_ground - clamp(1.664, 0.12, max_d * 0.65)
     };
 }
 
-// Hierarchical biomechanical wind harmonics (E = 13.5 GPa, rho = 780 kg/m3)
-// - Primary scaffold boughs sway at 0.25 Hz
-// - Pendulous falcate leaf sprigs flutter at 4.2 Hz
-pure fn evaluate_wind_harmonics(wind_speed_ms: f64, wind_bias: f64, time_s: f64) {
+pure fn on_tick(wind_speed_ms: f64, time_s: f64, perch_load_kg: f64, browsed_ratio: f64) {
     let two_pi = 6.283185307179586;
-    let w = clamp01(wind_speed_ms / 18.0);
-    let gust_envelope = 0.65 + 0.35 * (0.5 + 0.5 * math.sin(two_pi * 0.18 * time_s));
-    let load = (wind_speed_ms / 12.0) * (0.6 + 0.4 * clamp01(wind_bias)) * gust_envelope;
-    let bough_sway = w * (0.36 * math.sin(two_pi * 0.25 * time_s) + 0.10 * math.sin(two_pi * 0.65 * time_s + 0.3));
-    let sprig_flutter = w * (0.16 * math.sin(two_pi * 4.2 * time_s + 1.1) + 0.05 * math.cos(two_pi * 6.3 * time_s));
+    let w = clamp(wind_speed_ms / 18.0, 0.0, 1.0);
+    let f0 = 0.32;
     return {
-        bole_sway_hz: 0.14,
-        primary_bough_hz: 0.25,
-        secondary_limb_hz: 0.65,
-        tertiary_branchlet_hz: 1.45,
-        falcate_leaf_flutter_hz: 4.2,
-        bole_deflection_rad: 0.018 * load,
-        bough_amplitude_rad: 0.065 * load + 0.18 * bough_sway,
-        branchlet_amplitude_rad: 0.14 * load,
-        leaf_flutter_amplitude_rad: 0.32 * load + 0.45 * sprig_flutter,
-        damping_ratio: 0.14,
-        time_s: time_s
+        bough_sway_rad: w * 0.16 * math.sin(two_pi * f0 * time_s),
+        foliar_spray_flutter_rad: w * 0.24 * math.sin(two_pi * (f0 * 3.4) * time_s + 0.6),
+        morph_bough_perch_deflection: clamp(perch_load_kg / 8.0, 0.0, 1.0),
+        morph_browsed_or_harvested_canopy: clamp(browsed_ratio, 0.0, 1.0)
     };
 }
 
-// Post-fire epicormic bud activation, xylem cavitation, & root-mycorrhizal EMF/chemo state machine
-// E. dalrympleana subsp. dalrympleana couples deep bark-protected epicormic recovery,
-// basal lignotuber resprouting, deep taproot/sinker hydraulic redistribution, and ectomycorrhizal
-// Wood-Wide-Web C/P/N exchange + 0.1-50 Hz bio-electric ionic signaling (P50 = -3.8 MPa).
-pure fn step_epicormic_state_machine(
-    fire_char_height: f64,
-    epicormic_sprout_factor: f64,
-    recovery_days: f64,
-    xylem_water_potential_mpa: f64
-) {
-    let char_norm = clamp01(fire_char_height);
-    let sprout = clamp01(epicormic_sprout_factor);
-    let cavitation_risk = xylem_water_potential_mpa <= -3.8;
-
-    let state = if char_norm < 0.08 && sprout < 0.05 {
-        "dormant_bark_protected"
-    } else if recovery_days < 21.0 {
-        "thermal_scar_triggered"
-    } else if recovery_days < 180.0 {
-        "epicormic_flush_juvenile"
-    } else {
-        "canopy_recovery_adult"
-    };
-
-    let bud_swelling = if char_norm < 0.08 && sprout < 0.05 {
-        0.05
-    } else if recovery_days < 21.0 {
-        lerp(0.15, 0.90, recovery_days / 21.0)
-    } else if recovery_days < 180.0 {
-        1.0
-    } else {
-        lerp(0.90, 0.25, (recovery_days - 180.0) / 540.0)
-    };
-
-    let bole_epicormic_flush = if char_norm < 0.08 && sprout < 0.05 {
-        0.0
-    } else if recovery_days < 21.0 {
-        lerp(0.0, 0.25, recovery_days / 21.0) * (0.5 + 0.5 * sprout)
-    } else if recovery_days < 180.0 {
-        lerp(0.30, 1.0, (recovery_days - 21.0) / 159.0) * (0.5 + 0.5 * sprout)
-    } else {
-        lerp(0.95, 0.45, (recovery_days - 180.0) / 540.0)
-    };
-
-    let lignotuber_coppice_flush = if char_norm < 0.08 && sprout < 0.05 {
-        0.0
-    } else if recovery_days < 21.0 {
-        lerp(0.05, 0.35, recovery_days / 21.0)
-    } else if recovery_days < 180.0 {
-        lerp(0.35, 0.90, (recovery_days - 21.0) / 159.0)
-    } else {
-        lerp(0.85, 0.30, (recovery_days - 180.0) / 540.0)
-    };
-
-    let reversionary_juvenile_ratio = if char_norm < 0.08 && sprout < 0.05 {
-        0.0
-    } else if recovery_days < 21.0 {
-        0.95
-    } else if recovery_days < 180.0 {
-        lerp(0.95, 0.60, (recovery_days - 21.0) / 159.0)
-    } else {
-        lerp(0.60, 0.15, (recovery_days - 180.0) / 540.0)
-    };
-
+pure fn summarize_observation(canopy_lai: f64, fruit_load_kg: f64, soil_moisture: f64) {
     return {
-        state: state,
-        bud_swelling: bud_swelling,
-        bole_epicormic_flush: bole_epicormic_flush,
-        lignotuber_coppice_flush: lignotuber_coppice_flush,
-        reversionary_juvenile_ratio: reversionary_juvenile_ratio,
-        xylem_cavitation_risk: cavitation_risk
+        taxon_iri: "https://ecopunk.org/entity/taxa/eucalyptus-dalrympleana",
+        domestication_status: "wild_indigenous",
+        canopy_lai: canopy_lai,
+        fruit_load_kg: fruit_load_kg,
+        soil_moisture: soil_moisture
     };
 }
 
-// Rhizosphere 5-Order Root Graph & Ectomycorrhizal Mycelium Stress Coupling
-// Models wind overturning resistance (taproot -4.4 m + 7 laterals + 21 sinkers),
-// drought/frost hydraulic redistribution, post-fire lignotuber+mycorrhizal carbon mobilization,
-// and rhizosphere_mycelial_emf_chem_signal (0.1-50 Hz bio-electric + phenolic/C/P/N exudate pulse).
-pure fn evaluate_root_mycorrhizal_stress(
-    age_norm: f64,
-    site_vigor: f64,
-    wind_speed_ms: f64,
-    drought_leaf_drop: f64,
-    fire_char_height: f64,
-    soil_temp_c: f64
-) {
-    let a = clamp01(age_norm);
-    let vigor = clamp01(site_vigor);
-    let drought = clamp01(drought_leaf_drop);
-    let fire = clamp01(fire_char_height);
-    let wind_load = clamp01(wind_speed_ms / 24.0);
-    let frost_stress = if soil_temp_c < 2.0 { clamp01((2.0 - soil_temp_c) / 10.0) } else { 0.0 };
-
-    // Overturning safety factor increases with root order expansion and deep taproot/sinkers
-    let root_anchorage_index = (0.40 + 0.60 * a) * (0.70 + 0.30 * vigor);
-    let overturning_safety_factor = (2.85 * root_anchorage_index) / (0.35 + 0.65 * wind_load);
-
-    // Hydraulic redistribution from deep sinkers (-2.1..-3.3m) and taproot (-4.4m) into upper feeder mats
-    let hydraulic_redistribution_l_day = (18.0 + 34.0 * a) * (0.35 + 0.65 * drought) * vigor * (1.0 - 0.55 * frost_stress);
-
-    // Mycorrhizal nutrient/carbon exchange & glomalin soil aggregation
-    let ectomycorrhizal_mantle_activity = vigor * (1.0 - 0.35 * drought) * (1.0 - 0.30 * frost_stress);
-    let carbon_mobilization_g_c_day = (12.0 + 28.0 * fire) * (0.5 + 0.5 * a);
-    let phosphorus_uptake_flux = 1.45 * ectomycorrhizal_mantle_activity;
-    let glomalin_aggregate_stability = lerp(0.58, 0.92, vigor * (0.5 + 0.5 * a));
-
-    // Bio-electric / ionic conduction waveguide (0.1 - 50 Hz) + biochemical exudate pulse
-    let stress_intensity = clamp01(0.45 * drought + 0.35 * fire + 0.25 * wind_load + 0.20 * frost_stress);
-    let ionic_waveguide_hz = lerp(0.4, 42.0, stress_intensity);
-    let action_potential_mv = lerp(8.0, 48.0, stress_intensity);
-    let phenolic_exudate_flux = lerp(0.15, 0.95, clamp01(fire + 0.5 * drought));
-
-    return {
-        root_order_depth_m: 4.4 * (0.35 + 0.65 * a),
-        root_lateral_radius_m: 7.6 * (0.25 + 0.75 * a),
-        overturning_safety_factor: overturning_safety_factor,
-        hydraulic_redistribution_l_day: hydraulic_redistribution_l_day,
-        ectomycorrhizal_mantle_activity: ectomycorrhizal_mantle_activity,
-        carbon_mobilization_g_c_day: carbon_mobilization_g_c_day,
-        phosphorus_uptake_flux: phosphorus_uptake_flux,
-        glomalin_aggregate_stability: glomalin_aggregate_stability,
-        pulse: {
-            channel: "rhizosphere_mycelial_emf_chem_signal",
-            ionic_waveguide_hz: ionic_waveguide_hz,
-            action_potential_mv: action_potential_mv,
-            phenolic_exudate_flux: phenolic_exudate_flux,
-            soil_dielectric_epsilon_r: 18.4,
-            soil_conductivity_s_per_m: 0.062 * (0.65 + 0.35 * ectomycorrhizal_mantle_activity)
-        }
-    };
-}
-
-// Default mature Kosciuszko montane specimen evaluation + XPBD wind verification
-let default_instance_state64 = {
-    seed: 20261118,
-    ontogenetic_age_norm: 0.68,
-    height_scale: 1.0,
-    site_vigor: 0.95,
-    wind_prevailing_bias: 0.35,
-    drought_leaf_drop: 0.08,
-    fire_char_height: 0.12,
-    epicormic_sprout_factor: 0.22
-};
-
-let mature_ontogeny = evaluate_ontogeny(
-    default_instance_state64.ontogenetic_age_norm,
-    default_instance_state64.height_scale,
-    default_instance_state64.site_vigor,
-    default_instance_state64.drought_leaf_drop
-);
-let montane_wind = evaluate_wind_harmonics(6.8, default_instance_state64.wind_prevailing_bias, 1.25);
-let post_fire_recovery = step_epicormic_state_machine(
-    default_instance_state64.fire_char_height,
-    default_instance_state64.epicormic_sprout_factor,
-    95.0,
-    -1.8
-);
-let rhizosphere_stress = evaluate_root_mycorrhizal_stress(
-    default_instance_state64.ontogenetic_age_norm,
-    default_instance_state64.site_vigor,
-    6.8,
-    default_instance_state64.drought_leaf_drop,
-    default_instance_state64.fire_char_height,
-    5.5
-);
-
-let xpbd_tick = capability.invoke("hypermedia.kinetics.step_island_xpbd", {
-    bodies: [
-        { id: "taproot_bedrock_anchor", position: [0.0, -4.4, 0.0], velocity: [0.0, 0.0, 0.0], radius: 0.30, inv_mass: 0.0 },
-        { id: "lignotuber_anchor", position: [0.0, 0.1, 0.0], velocity: [0.0, 0.0, 0.0], radius: 0.92, inv_mass: 0.0 },
-        { id: "primary_bough_sway", position: [4.95, 14.8, 1.85], velocity: [montane_wind.bough_amplitude_rad, 0.02, -0.08], radius: 0.24, inv_mass: 0.55 },
-        { id: "falcate_sprig_flutter", position: [6.4, 15.6, 2.9], velocity: [montane_wind.leaf_flutter_amplitude_rad, -0.04, 0.12], radius: 0.75, inv_mass: 1.0 }
-    ],
-    area_override: {
-        bounds_min: [-14.0, -5.5, -14.0],
-        bounds_max: [14.0, 30.0, 14.0],
-        gravity: [0.0, -9.81, 0.0],
-        linear_damping: 0.14,
-        wind: [4.5, 0.35, -1.8]
-    },
-    dt: 0.015625,
-    steps: 4,
-    substeps: 4,
-    ground_y: 0.0
-});
+let sample = on_tick(7.5, 1.4, 1.2, 0.1);
